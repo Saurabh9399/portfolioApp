@@ -44,7 +44,7 @@ export default function Skills() {
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             Technical Skills
           </span>
-          <h2 className="mt-4 mb-4" style={{ fontFamily: "var(--font-sora, system-ui)" }}>
+          <h2 className="mt-4 mb-4">
             Full-Stack Frontend <span className="text-gradient-accent">Depth</span>
           </h2>
           <p className="mx-auto max-w-xl text-[var(--muted)]">
@@ -164,8 +164,7 @@ export default function Skills() {
               <div className="flex-1">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <h3
-                    className="font-bold text-[var(--foreground)]"
-                    style={{ fontFamily: "var(--font-sora, system-ui)" }}
+                    className="font-heading font-bold text-[var(--foreground)]"
                   >
                     AI-Augmented Engineering
                   </h3>

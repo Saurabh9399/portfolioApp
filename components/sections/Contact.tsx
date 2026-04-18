@@ -104,8 +104,7 @@ export default function Contact() {
               </span>
 
               <h2
-                className="mt-4 mb-5"
-                style={{ fontFamily: "var(--font-sora, system-ui)" }}
+                className="font-heading mt-4 mb-5"
               >
                 Ready to Build Something{" "}
                 <span className="text-gradient-accent">Remarkable?</span>

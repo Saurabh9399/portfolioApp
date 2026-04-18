@@ -1,6 +1,8 @@
 import Navbar from "@/components/ui/Navbar";
 import ScrollProgress from "@/components/ui/ScrollProgress";
-import CursorGlow from "@/components/ui/CursorGlow";
+// CursorGlowWrapper houses `ssr: false` inside a Client Component
+// (Next.js 15 requires dynamic({ ssr: false }) to live in a Client Component)
+import CursorGlowWrapper from "@/components/ui/CursorGlowWrapper";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
@@ -12,7 +14,7 @@ export default function Home() {
   return (
     <>
       <ScrollProgress />
-      <CursorGlow />
+      <CursorGlowWrapper />
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />

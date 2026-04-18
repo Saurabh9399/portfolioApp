@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 
 interface AnimateInProps {
@@ -31,12 +31,15 @@ export default function AnimateIn({
 }: AnimateInProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once, margin: "-50px", amount });
+  const reducedMotion = useReducedMotion();
 
+  // When the user has requested reduced motion, skip translate offsets
+  // and only fade in — no movement, instant opacity.
   const offsetMap = {
-    up:    { y: 28, x: 0 },
-    down:  { y: -28, x: 0 },
-    left:  { y: 0, x: 28 },
-    right: { y: 0, x: -28 },
+    up:    { y: reducedMotion ? 0 : 28, x: 0 },
+    down:  { y: reducedMotion ? 0 : -28, x: 0 },
+    left:  { y: 0, x: reducedMotion ? 0 : 28 },
+    right: { y: 0, x: reducedMotion ? 0 : -28 },
     none:  { y: 0, x: 0 },
   };
 
@@ -53,9 +56,11 @@ export default function AnimateIn({
           : { opacity: 0, y: dy, x: dx }
       }
       transition={
-        direction === "none"
-          ? { duration, delay, ease: "easeOut" }
-          : { ...spring, delay }
+        reducedMotion
+          ? { duration: 0.01 }
+          : direction === "none"
+            ? { duration, delay, ease: "easeOut" }
+            : { ...spring, delay }
       }
     >
       {children}

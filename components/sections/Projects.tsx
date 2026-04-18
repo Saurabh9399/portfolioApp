@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { siteData } from "@/lib/data";
 import Container from "@/components/ui/Container";
 import AnimateIn from "@/components/ui/AnimateIn";
@@ -9,14 +8,13 @@ import AnimateIn from "@/components/ui/AnimateIn";
 const { projects } = siteData;
 
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  "Enterprise SaaS":   { bg: "bg-indigo-500/10", text: "text-indigo-300", border: "border-indigo-500/25" },
-  "Healthcare":        { bg: "bg-emerald-500/10", text: "text-emerald-300", border: "border-emerald-500/25" },
-  "Geospatial / Real-time": { bg: "bg-violet-500/10", text: "text-violet-300", border: "border-violet-500/25" },
-  "SaaS / Consulting": { bg: "bg-blue-500/10", text: "text-blue-300", border: "border-blue-500/25" },
+  "Enterprise SaaS":        { bg: "bg-indigo-500/10",  text: "text-indigo-300",  border: "border-indigo-500/25" },
+  "Healthcare":             { bg: "bg-emerald-500/10", text: "text-emerald-300", border: "border-emerald-500/25" },
+  "Geospatial / Real-time": { bg: "bg-violet-500/10",  text: "text-violet-300",  border: "border-violet-500/25" },
+  "SaaS / Consulting":      { bg: "bg-blue-500/10",    text: "text-blue-300",    border: "border-blue-500/25" },
 };
 
 function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
-  const [hovered, setHovered] = useState(false);
   const colors = categoryColors[project.category] ?? {
     bg: "bg-slate-500/10", text: "text-slate-300", border: "border-slate-500/25",
   };
@@ -27,27 +25,21 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
       viewport={{ once: true, margin: "-60px" }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] transition-all duration-500 hover:border-[var(--border-accent)] hover:shadow-[0_0_40px_rgba(99,102,241,0.12)]"
     >
-      {/* ── Gradient glow on hover ── */}
-      <motion.div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700"
-        animate={{ opacity: hovered ? 1 : 0 }}
+      {/* ── Gradient glow on hover — pure CSS, no JS state ── */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
         style={{
           background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(99,102,241,0.10) 0%, transparent 70%)",
         }}
       />
 
-      {/* ── Top accent line ── */}
-      <motion.div
-        className="absolute inset-x-0 top-0 h-px"
+      {/* ── Top accent line — CSS transition, no JS state ── */}
+      <div
+        className="absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
-          background: hovered
-            ? "linear-gradient(90deg, transparent, var(--accent), var(--accent-secondary), transparent)"
-            : "linear-gradient(90deg, transparent, transparent)",
-          transition: "all 0.4s ease",
+          background: "linear-gradient(90deg, transparent, var(--accent), var(--accent-secondary), transparent)",
         }}
       />
 
@@ -69,8 +61,7 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
             </div>
 
             <h3
-              className="text-xl font-bold text-[var(--foreground)] transition-colors duration-200 group-hover:text-[var(--accent-light)] md:text-2xl"
-              style={{ fontFamily: "var(--font-sora, system-ui)", letterSpacing: "-0.02em" }}
+              className="font-heading text-xl font-bold text-[var(--foreground)] transition-colors duration-200 group-hover:text-[var(--accent-light)] tracking-tight md:text-2xl"
             >
               {project.title}
             </h3>
@@ -129,7 +120,6 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
 }
 
 function ProjectCardSmall({ project, index }: { project: (typeof projects)[number]; index: number }) {
-  const [hovered, setHovered] = useState(false);
   const colors = categoryColors[project.category] ?? {
     bg: "bg-slate-500/10", text: "text-slate-300", border: "border-slate-500/25",
   };
@@ -140,14 +130,12 @@ function ProjectCardSmall({ project, index }: { project: (typeof projects)[numbe
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08, duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
       viewport={{ once: true, margin: "-50px" }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       whileHover={{ y: -4 }}
       className="group relative h-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-6 transition-all duration-300 hover:border-[var(--border-accent)] hover:shadow-[0_8px_32px_rgba(99,102,241,0.12)]"
     >
-      <motion.div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
-        animate={{ opacity: hovered ? 1 : 0 }}
+      {/* Pure CSS group-hover — no JS state ── */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background: "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(99,102,241,0.08) 0%, transparent 70%)",
         }}
@@ -160,8 +148,7 @@ function ProjectCardSmall({ project, index }: { project: (typeof projects)[numbe
       </div>
 
       <h3
-        className="mb-1 font-bold text-[var(--foreground)] group-hover:text-[var(--accent-light)] transition-colors text-lg"
-        style={{ fontFamily: "var(--font-sora, system-ui)", letterSpacing: "-0.02em" }}
+        className="font-heading mb-1 font-bold text-[var(--foreground)] group-hover:text-[var(--accent-light)] transition-colors tracking-tight text-lg"
       >
         {project.title}
       </h3>
@@ -216,7 +203,7 @@ export default function Projects() {
           </span>
           <h2
             className="mt-4 mb-4"
-            style={{ fontFamily: "var(--font-sora, system-ui)" }}
+           
           >
             Impact Over{" "}
             <span className="text-gradient-accent">Features</span>

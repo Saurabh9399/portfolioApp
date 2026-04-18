@@ -52,8 +52,7 @@ export default function Navbar() {
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
             <span
-              className="hidden sm:block text-sm font-semibold"
-              style={{ fontFamily: "var(--font-sora, system-ui)" }}
+              className="font-heading hidden sm:block text-sm font-semibold"
             >
               Saurabh Jirapure
             </span>

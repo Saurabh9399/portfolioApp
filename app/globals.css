@@ -4,7 +4,8 @@
 
 /* ═══════════════════════════════════════════════════════════════
    DESIGN SYSTEM — Premium Dark Theme
-   Inspired by Vercel · Linear · Apple
+   Single source of truth for design tokens.
+   Keyframes live ONLY in tailwind.config.ts to avoid duplication.
 ═══════════════════════════════════════════════════════════════ */
 
 :root {
@@ -21,7 +22,7 @@
   --muted: #6b6b8a;
   --muted-soft: #2a2a3d;
 
-  /* ── Accent Palette (Indigo → Violet gradient identity) ── */
+  /* ── Accent (Indigo → Violet) ── */
   --accent: #6366f1;
   --accent-light: #818cf8;
   --accent-secondary: #a855f7;
@@ -76,6 +77,20 @@ body {
   min-height: 100vh;
 }
 
+/* ═══ Reduced Motion — respect user OS preference ══════════════
+   Disables ALL CSS animations and transitions for users who have
+   enabled "Reduce Motion" in their OS accessibility settings.
+   Framer Motion also reads this via its own hook.
+════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ═══ Selection ═════════════════════════════════════════════════ */
 ::selection {
   background: rgba(99, 102, 241, 0.25);
@@ -116,7 +131,6 @@ body {
   h4 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
 
   p { line-height: 1.75; }
-
   a { color: inherit; text-decoration: none; }
 }
 
@@ -125,7 +139,6 @@ body {
 ═══════════════════════════════════════════════════════════════ */
 @layer utilities {
 
-  /* ── Gradient Text ── */
   .text-gradient {
     background: var(--gradient-text);
     -webkit-background-clip: text;
@@ -147,7 +160,7 @@ body {
     background-clip: text;
   }
 
-  /* ── Glass Morphism ── */
+  /* Glassmorphism */
   .glass {
     background: var(--surface-glass);
     backdrop-filter: blur(20px) saturate(180%);
@@ -156,35 +169,18 @@ body {
   }
 
   .glass-strong {
-    background: rgba(13, 13, 20, 0.8);
+    background: rgba(13, 13, 20, 0.85);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     border: 1px solid var(--border-hover);
   }
 
-  /* ── Glows ── */
+  /* Glows */
   .glow-accent { box-shadow: var(--shadow-glow); }
-  .glow-sm { box-shadow: 0 0 20px var(--accent-glow); }
-  .glow-lg { box-shadow: 0 0 60px var(--accent-glow), 0 0 120px rgba(99,102,241,0.10); }
+  .glow-sm     { box-shadow: 0 0 20px var(--accent-glow); }
+  .glow-lg     { box-shadow: 0 0 60px var(--accent-glow), 0 0 120px rgba(99,102,241,0.10); }
 
-  /* ── Gradient Borders ── */
-  .border-gradient {
-    position: relative;
-  }
-  .border-gradient::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--gradient-primary);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  /* ── Grid Pattern ── */
+  /* Grid / dot backgrounds */
   .grid-pattern {
     background-image:
       linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
@@ -197,7 +193,7 @@ body {
     background-size: 24px 24px;
   }
 
-  /* ── Section Spacing ── */
+  /* Section spacing */
   .section-padding {
     padding-top: 7rem;
     padding-bottom: 7rem;
@@ -210,133 +206,28 @@ body {
     }
   }
 
-  /* ── Noise texture (subtle grain overlay) ── */
-  .noise::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1;
+  /* Section divider */
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
   }
 
-  /* ── Shimmer ── */
-  .shimmer {
-    background: linear-gradient(
-      90deg,
-      var(--surface-raised) 0%,
-      var(--surface-hover) 50%,
-      var(--surface-raised) 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.8s ease-in-out infinite;
+  /* Orb animation classes — reference keyframes from tailwind.config.ts */
+  .orb-1 { animation: orb-pulse 8s ease-in-out infinite; }
+  .orb-2 { animation: orb-pulse 10s ease-in-out infinite reverse; animation-delay: -3s; }
+  .orb-3 { animation: orb-pulse 12s ease-in-out infinite; animation-delay: -6s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb-1, .orb-2, .orb-3 { animation: none; }
   }
 }
-
-/* ═══════════════════════════════════════════════════════════════
-   KEYFRAME ANIMATIONS
-═══════════════════════════════════════════════════════════════ */
-
-/* Float */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-/* Pulse glow */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
-  50% { box-shadow: 0 0 50px var(--accent-glow-strong); }
-}
-
-/* Gradient shift (animated background) */
-@keyframes gradient-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Shimmer sweep */
-@keyframes shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
-
-/* Spin slow */
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-
-/* Blink cursor */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Orb pulse */
-@keyframes orb-pulse {
-  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.6; }
-  33% { transform: scale(1.08) translate(-20px, 10px); opacity: 0.8; }
-  66% { transform: scale(0.95) translate(15px, -10px); opacity: 0.5; }
-}
-
-/* Scroll bounce */
-@keyframes scroll-bounce {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  50% { transform: translateY(8px); opacity: 0.5; }
-}
-
-/* Fade up */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Draw line */
-@keyframes draw-line {
-  from { height: 0; }
-  to   { height: 100%; }
-}
-
-/* ── Animation Utilities ── */
-.animate-float       { animation: float 5s ease-in-out infinite; }
-.animate-pulse-glow  { animation: pulse-glow 3s ease-in-out infinite; }
-.animate-gradient    { background-size: 200% 200%; animation: gradient-shift 5s ease infinite; }
-.animate-spin-slow   { animation: spin-slow 20s linear infinite; }
-.animate-blink       { animation: blink 1s step-end infinite; }
-.animate-scroll      { animation: scroll-bounce 1.8s ease-in-out infinite; }
-.animate-fade-up     { animation: fade-up 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98) forwards; }
-
-/* ── Orb animations ── */
-.orb-1 { animation: orb-pulse 8s ease-in-out infinite; }
-.orb-2 { animation: orb-pulse 10s ease-in-out infinite reverse; animation-delay: -3s; }
-.orb-3 { animation: orb-pulse 12s ease-in-out infinite; animation-delay: -6s; }
 
 /* ═══════════════════════════════════════════════════════════════
    COMPONENT PATTERNS
 ═══════════════════════════════════════════════════════════════ */
 
-/* Gradient border card */
-.card-glow {
-  position: relative;
-  transition: all 0.3s cubic-bezier(0.21, 0.47, 0.32, 0.98);
-}
-
-.card-glow::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: var(--gradient-primary);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-  filter: blur(8px);
-}
-
-.card-glow:hover::before { opacity: 0.4; }
-
-/* Premium button glow */
+/* Primary button highlight layer */
 .btn-primary {
   position: relative;
   overflow: hidden;
@@ -353,7 +244,7 @@ body {
 
 .btn-primary:hover::after { opacity: 1; }
 
-/* Tag / pill styles */
+/* Tech pill */
 .tech-pill {
   display: inline-flex;
   align-items: center;
@@ -373,11 +264,4 @@ body {
   border-color: var(--accent-muted-strong);
   color: var(--accent-light);
   background: var(--accent-muted);
-}
-
-/* Section divider */
-.section-divider {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
 }

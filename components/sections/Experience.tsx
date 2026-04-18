@@ -35,8 +35,7 @@ export default function Experience() {
                 Experience
               </span>
               <h2
-                className="mt-6 mb-4"
-                style={{ fontFamily: "var(--font-sora, system-ui)" }}
+                className="font-heading mt-6 mb-4"
               >
                 4+ Years of{" "}
                 <span className="text-gradient-accent">Shipping</span>
@@ -139,8 +138,7 @@ export default function Experience() {
                         <div>
                           <div className="flex flex-wrap items-center gap-2 mb-1">
                             <span
-                              className="font-bold text-[var(--foreground)] text-base"
-                              style={{ fontFamily: "var(--font-sora, system-ui)" }}
+                              className="font-heading font-bold text-[var(--foreground)] text-base"
                             >
                               {job.company}
                             </span>
