@@ -26,7 +26,7 @@ export default function Experience() {
       />
 
       <Container>
-        <div className="grid gap-16 lg:grid-cols-[1fr_2fr]">
+        <div className="grid gap-10 lg:gap-16 lg:grid-cols-[1fr_2fr]">
           {/* ── Left sidebar ── */}
           <div>
             <AnimateIn>
@@ -99,9 +99,9 @@ export default function Experience() {
 
           {/* ── Timeline ── */}
           <div className="relative">
-            {/* Animated vertical gradient line */}
+            {/* Animated vertical gradient line — aligns with smaller avatar on mobile */}
             <motion.div
-              className="absolute left-[19px] top-0 bottom-0 w-px"
+              className="absolute left-[15px] sm:left-[19px] top-0 bottom-0 w-px"
               style={{
                 background: "linear-gradient(to bottom, var(--accent), var(--accent-secondary), transparent)",
               }}
@@ -112,7 +112,7 @@ export default function Experience() {
               aria-hidden="true"
             />
 
-            <div className="space-y-7">
+            <div className="space-y-6 sm:space-y-7">
               {experience.map((job, i) => {
                 const gradient = companyGradients[job.company] ?? "from-indigo-500 to-violet-500";
                 return (
@@ -122,24 +122,22 @@ export default function Experience() {
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1, duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
                     viewport={{ once: true, margin: "-60px" }}
-                    className="relative pl-14"
+                    className="relative pl-10 sm:pl-14"
                   >
-                    {/* Timeline avatar */}
+                    {/* Timeline avatar — 32px on mobile, 40px on desktop */}
                     <div
-                      className={`absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br ${gradient} text-white text-xs font-bold shadow-lg ring-2 ring-[var(--background)]`}
+                      className={`absolute left-0 top-1 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-gradient-to-br ${gradient} text-white text-[10px] sm:text-xs font-bold shadow-lg ring-2 ring-[var(--background)]`}
                       aria-hidden="true"
                     >
                       {job.company.slice(0, 2).toUpperCase()}
                     </div>
 
-                    <div className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 transition-all duration-300 hover:border-[var(--border-accent)] hover:shadow-[0_0_30px_rgba(99,102,241,0.08)]">
-                      {/* Job header */}
-                      <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                        <div>
+                    <div className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-4 sm:p-5 transition-all duration-300 hover:border-[var(--border-accent)] hover:shadow-[0_0_30px_rgba(99,102,241,0.08)]">
+                      {/* Job header — date stays left-aligned on mobile, right-aligned on sm+ */}
+                      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span
-                              className="font-heading font-bold text-[var(--foreground)] text-base"
-                            >
+                            <span className="font-heading font-bold text-[var(--foreground)] text-base">
                               {job.company}
                             </span>
                             {job.current && (
@@ -154,7 +152,7 @@ export default function Experience() {
                           </div>
                           <div className="text-sm text-[var(--muted)]">{job.role}</div>
                         </div>
-                        <div className="text-right text-xs text-[var(--muted)] shrink-0">
+                        <div className="text-left sm:text-right text-xs text-[var(--muted)] shrink-0">
                           <div className="font-medium">{job.period}</div>
                           <div>{job.location}</div>
                         </div>

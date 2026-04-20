@@ -39,7 +39,7 @@ export default function Skills() {
 
       <Container>
         {/* Header */}
-        <AnimateIn className="mb-16 text-center">
+        <AnimateIn className="mb-10 md:mb-16 text-center">
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--accent-muted)] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-light)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             Technical Skills
@@ -55,7 +55,7 @@ export default function Skills() {
 
         {/* Core skills with animated progress bars */}
         <AnimateIn delay={0.1} className="mb-12">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-6 md:p-8">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 sm:p-6 md:p-8">
             <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-[var(--muted)]">
               Core Proficiencies
             </h3>
@@ -140,7 +140,7 @@ export default function Skills() {
           <motion.div
             whileHover={{ scale: 1.005 }}
             transition={{ duration: 0.3 }}
-            className="relative overflow-hidden rounded-2xl p-7 md:p-8"
+            className="relative overflow-hidden rounded-2xl p-5 sm:p-7 md:p-8"
             style={{
               background: "linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(168,85,247,0.06) 100%)",
               border: "1px solid rgba(99,102,241,0.25)",

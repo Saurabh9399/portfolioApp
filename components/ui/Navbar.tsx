@@ -3,8 +3,9 @@
 import { cn } from "@/lib/utils";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { siteData } from "@/lib/data";
+import { IconMenu } from "@/lib/icons";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -22,6 +23,24 @@ export default function Navbar() {
   useMotionValueEvent(scrollY, "change", (y) => {
     setScrolled(y > 30);
   });
+
+  // Lock body scroll when the mobile drawer is open + close on Escape.
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
 
   return (
     <>
@@ -45,15 +64,13 @@ export default function Navbar() {
             aria-label="Saurabh Jirapure — Home"
           >
             <div
-              className="relative flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white overflow-hidden"
+              className="relative flex h-9 w-9 items-center justify-center rounded-lg text-sm font-bold text-white overflow-hidden"
               style={{ background: "var(--gradient-primary)" }}
             >
               <span className="relative z-10">SJ</span>
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            <span
-              className="font-heading hidden sm:block text-sm font-semibold"
-            >
+            <span className="font-heading hidden sm:block text-sm font-semibold">
               Saurabh Jirapure
             </span>
           </Link>
@@ -73,7 +90,7 @@ export default function Navbar() {
           </nav>
 
           {/* CTA + mobile toggle */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <motion.a
               href={`mailto:${siteData.meta.email}`}
               whileHover={{ scale: 1.02 }}
@@ -90,33 +107,33 @@ export default function Navbar() {
               </svg>
             </motion.a>
 
+            {/* 44×44 tap target — WCAG 2.5.5 */}
             <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-lg text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-raised)] transition-colors"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-raised)] transition-colors -mr-1"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
             >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                {mobileOpen ? (
-                  <>
-                    <line x1="4" y1="4" x2="16" y2="16" />
-                    <line x1="16" y1="4" x2="4" y2="16" />
-                  </>
-                ) : (
-                  <>
-                    <line x1="3" y1="6" x2="17" y2="6" />
-                    <line x1="3" y1="10" x2="17" y2="10" />
-                    <line x1="3" y1="14" x2="17" y2="14" />
-                  </>
-                )}
-              </svg>
+              <IconMenu size={22} open={mobileOpen} />
             </button>
           </div>
         </div>
       </motion.header>
 
+      {/* Backdrop — tap to close */}
+      <motion.div
+        initial={false}
+        animate={{ opacity: mobileOpen ? 1 : 0, pointerEvents: mobileOpen ? "auto" : "none" }}
+        transition={{ duration: 0.2 }}
+        onClick={() => setMobileOpen(false)}
+        className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm md:hidden"
+        aria-hidden="true"
+      />
+
       {/* Mobile drawer */}
       <motion.div
+        id="mobile-nav"
         initial={false}
         animate={mobileOpen ? { opacity: 1, y: 0, pointerEvents: "auto" } : { opacity: 0, y: -8, pointerEvents: "none" }}
         transition={{ duration: 0.2, ease: "easeOut" }}
@@ -128,7 +145,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="px-4 py-3 rounded-lg text-sm font-medium text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-raised)] transition-colors"
+              className="flex min-h-[44px] items-center px-4 text-sm font-medium text-[var(--muted)] rounded-lg hover:text-[var(--foreground)] hover:bg-[var(--surface-raised)] transition-colors"
             >
               {link.label}
             </a>
@@ -136,7 +153,7 @@ export default function Navbar() {
           <a
             href={`mailto:${siteData.meta.email}`}
             onClick={() => setMobileOpen(false)}
-            className="mt-2 px-4 py-3 rounded-xl text-sm font-semibold text-center text-white"
+            className="mt-2 flex min-h-[48px] items-center justify-center px-4 rounded-xl text-sm font-semibold text-white"
             style={{ background: "var(--gradient-primary)" }}
           >
             Hire Me

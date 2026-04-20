@@ -43,9 +43,9 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
         }}
       />
 
-      <div className="p-7 md:p-8">
+      <div className="p-5 sm:p-7 md:p-8">
         {/* Header */}
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div className="mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span
@@ -71,8 +71,8 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
           </div>
         </div>
 
-        {/* 3-column case study grid */}
-        <div className="grid gap-5 md:grid-cols-3">
+        {/* 3-column case study grid — tighter on mobile */}
+        <div className="grid gap-3 sm:gap-5 md:grid-cols-3">
           {/* Problem */}
           <div className="rounded-xl border border-red-500/10 bg-red-500/5 p-4">
             <div className="mb-2 flex items-center gap-2">
@@ -131,7 +131,7 @@ function ProjectCardSmall({ project, index }: { project: (typeof projects)[numbe
       transition={{ delay: index * 0.08, duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
       viewport={{ once: true, margin: "-50px" }}
       whileHover={{ y: -4 }}
-      className="group relative h-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-6 transition-all duration-300 hover:border-[var(--border-accent)] hover:shadow-[0_8px_32px_rgba(99,102,241,0.12)]"
+      className="group relative h-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 sm:p-6 transition-all duration-300 hover:border-[var(--border-accent)] hover:shadow-[0_8px_32px_rgba(99,102,241,0.12)]"
     >
       {/* Pure CSS group-hover — no JS state ── */}
       <div
@@ -196,7 +196,7 @@ export default function Projects() {
 
       <Container>
         {/* Header */}
-        <AnimateIn className="mb-16">
+        <AnimateIn className="mb-10 md:mb-16">
           <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--accent-muted)] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-light)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             Selected Work

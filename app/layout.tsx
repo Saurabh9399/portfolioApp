@@ -72,6 +72,10 @@ export const viewport: Viewport = {
   themeColor: "#04040a",
   width: "device-width",
   initialScale: 1,
+  // Never disable zoom — accessibility requirement (WCAG 1.4.4 Resize Text).
+  // Users with low vision must be able to pinch-zoom to 500%.
+  maximumScale: 5,
+  userScalable: true,
 };
 
 export default function RootLayout({

@@ -94,16 +94,14 @@ export default function About() {
 
       <Container>
         {/* ── Section header ── */}
-        <AnimateIn className="mb-16 text-center">
+        <AnimateIn className="mb-10 md:mb-16 text-center">
           <span
             className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-accent)] bg-[var(--accent-muted)] px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--accent-light)]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             About Me
           </span>
-          <h2
-            className="font-heading mt-4 mb-4"
-          >
+          <h2 className="font-heading mt-4 mb-4 text-balance">
             Velocity through{" "}
             <span className="text-gradient-accent">AI engineering</span>
           </h2>
@@ -113,7 +111,7 @@ export default function About() {
         </AnimateIn>
 
         {/* ── Stats row ── */}
-        <AnimateIn delay={0.1} className="mb-16">
+        <AnimateIn delay={0.1} className="mb-12 md:mb-16">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {stats.map((s, i) => (
               <motion.div
@@ -122,15 +120,13 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08, duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
                 viewport={{ once: true }}
-                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-5 text-center hover:border-[var(--border-accent)] transition-all duration-300"
+                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-4 sm:p-5 text-center hover:border-[var(--border-accent)] transition-all duration-300"
               >
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   style={{ background: "radial-gradient(circle at 50% 100%, rgba(99,102,241,0.08) 0%, transparent 70%)" }}
                 />
-                <div
-                  className="mb-1 text-3xl font-bold font-heading md:text-4xl text-gradient"
-                >
+                <div className="mb-1 text-2xl sm:text-3xl md:text-4xl font-bold font-heading text-gradient">
                   <Counter value={s.value} suffix={s.suffix} />
                 </div>
                 <div className="text-sm font-semibold text-[var(--foreground)] mb-0.5">
@@ -143,7 +139,7 @@ export default function About() {
         </AnimateIn>
 
         {/* ── Strength cards ── */}
-        <div className="mb-16">
+        <div className="mb-12 md:mb-16">
           <AnimateIn className="mb-6">
             <h3
               className="text-center text-[var(--muted)] text-sm font-semibold uppercase tracking-widest"
@@ -157,7 +153,7 @@ export default function About() {
                 <motion.div
                   whileHover={{ y: -4, scale: 1.01 }}
                   transition={{ duration: 0.25, ease: "easeOut" }}
-                  className={`relative h-full overflow-hidden rounded-2xl border bg-gradient-to-br ${card.accent} ${card.border} p-5 transition-colors duration-300`}
+                  className={`relative h-full overflow-hidden rounded-2xl border bg-gradient-to-br ${card.accent} ${card.border} p-4 sm:p-5 transition-colors duration-300`}
                 >
                   {/* Badge */}
                   <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1">

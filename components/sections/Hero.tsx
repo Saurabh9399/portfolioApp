@@ -151,7 +151,7 @@ export default function Hero() {
         className="relative z-10 w-full"
         style={{ opacity: heroOpacity, y: heroY }}
       >
-        <Container className="py-32 md:py-40">
+        <Container className="py-24 sm:py-28 md:py-40">
           <motion.div
             className="max-w-4xl"
             variants={containerVariants}
@@ -179,7 +179,7 @@ export default function Hero() {
             {/* Main headline */}
             <motion.div variants={itemVariants} className="mb-4">
               <h1
-                className="font-heading leading-[1.08] tracking-tight"
+                className="font-heading leading-[1.08] tracking-tight text-balance"
               >
                 <span className="block text-[var(--foreground)]">
                   Shipping Enterprise
@@ -210,14 +210,14 @@ export default function Hero() {
               </span>
             </motion.p>
 
-            {/* CTA row */}
+            {/* CTA row — on mobile: primary full width, secondary full width, socials inline */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-wrap items-center gap-3 mb-12"
+              className="mb-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <motion.a
                 href="#projects"
-                className="group relative inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white overflow-hidden btn-primary"
+                className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white overflow-hidden btn-primary"
                 style={{ background: "var(--gradient-primary)" }}
                 whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.97 }}
@@ -236,36 +236,38 @@ export default function Hero() {
 
               <motion.a
                 href={`mailto:${meta.email}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-hover)] glass px-6 py-3.5 text-sm font-semibold text-[var(--foreground)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent-light)]"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[var(--border-hover)] glass px-6 py-3.5 text-sm font-semibold text-[var(--foreground)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent-light)]"
                 whileHover={{ scale: 1.02, y: -1 }}
                 whileTap={{ scale: 0.97 }}
               >
                 Get In Touch
               </motion.a>
 
-              <motion.a
-                href={meta.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-12 w-12 rounded-xl border border-[var(--border-hover)] glass text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--border-hover)] transition-colors"
-                aria-label="LinkedIn Profile"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <IconLinkedIn size={18} />
-              </motion.a>
-
-              <motion.a
-                href={meta.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-12 w-12 rounded-xl border border-[var(--border-hover)] glass text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--border-hover)] transition-colors"
-                aria-label="GitHub Profile"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <IconGitHub size={18} />
-              </motion.a>
+              {/* Social icons — stay side by side on all screens */}
+              <div className="flex items-center gap-3">
+                <motion.a
+                  href={meta.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-hover)] glass text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--border-hover)] transition-colors"
+                  aria-label="LinkedIn Profile"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <IconLinkedIn size={18} />
+                </motion.a>
+                <motion.a
+                  href={meta.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-hover)] glass text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--border-hover)] transition-colors"
+                  aria-label="GitHub Profile"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <IconGitHub size={18} />
+                </motion.a>
+              </div>
             </motion.div>
 
             {/* Tech stack row */}
@@ -292,12 +294,12 @@ export default function Hero() {
         </Container>
       </motion.div>
 
-      {/* Scroll cue */}
+      {/* Scroll cue — hidden on mobile (overlaps content on short screens) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
         aria-hidden="true"
       >
         <span className="text-[10px] uppercase tracking-widest text-[var(--muted)] font-medium">
